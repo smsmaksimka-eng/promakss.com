@@ -1,9 +1,9 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import AlbumBanner from "@/components/AlbumBanner";
+import ReleaseCard from "@/components/ReleaseCard";
 import album from "@/data/album.json";
 import aestheticGirl from "@/data/aesthetic-girl.json";
-import TrackBanner from "@/components/TrackBanner";
+import hedgehog from "@/data/release.json";
 import miAmor from "@/data/mi-amor.json";
 import neZabyvai from "@/data/ne-zabyvai.json";
 import maaToMaa from "@/data/maa-to-maa.json";
@@ -18,6 +18,46 @@ import dozhd from "@/data/dozhd.json";
 import naOstrie from "@/data/na-ostrie.json";
 import salem from "@/data/salem.json";
 
+const sections = [
+  {
+    title: "НОВЫЕ РЕЛИЗЫ",
+    featured: true,
+    releases: [salem, naOstrie, dozhd, again],
+  },
+  {
+    title: "ЕЩЁ МУЗЫКА",
+    featured: false,
+    releases: [
+      { ...album, links: album }, ulici, tolkoMi, sixthElement, mandem, slavicFolk,
+      deepAndChill, maaToMaa, neZabyvai, hedgehog, aestheticGirl, miAmor,
+    ],
+  },
+];
+
 export default function HomePage() {
-  return <><Header /><main className="space-y-8"><AlbumBanner data={album} /><section aria-label="Новые релизы"><p className="mb-4 text-center text-[22px] font-semibold tracking-[0.3em] text-[var(--color-cream)] sm:mb-5">НОВЫЕ РЕЛИЗЫ</p><div className="space-y-8"><TrackBanner data={salem} showLabel={false} glow /><TrackBanner data={naOstrie} showLabel={false} glow /><TrackBanner data={dozhd} showLabel={false} glow /></div></section><TrackBanner data={again} /><TrackBanner data={ulici} showLabel={false} /><TrackBanner data={tolkoMi} showLabel={false} /><TrackBanner data={sixthElement} showLabel={false} /><TrackBanner data={mandem} showLabel={false} /><TrackBanner data={slavicFolk} showLabel={false} /><TrackBanner data={deepAndChill} showLabel={false} /><TrackBanner data={maaToMaa} showLabel={false} /><TrackBanner data={neZabyvai} showLabel={false} /><TrackBanner showLabel={false} /><TrackBanner data={aestheticGirl} showLabel={false} /><TrackBanner data={miAmor} showLabel={false} /></main><Footer /></>;
+  return (
+    <>
+      <Header />
+      <main className="mx-auto w-full max-w-[1120px] space-y-9 px-4 pt-2 md:space-y-12 md:px-6">
+        {sections.map(({ title, featured, releases }) => (
+          <section key={title} aria-label={title}>
+            <h2 className="mb-4 text-lg font-semibold tracking-[0.14em] text-[var(--color-cream)] md:mb-5 md:text-[22px]">
+              {title}
+            </h2>
+            <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-5">
+              {releases.map((release, index) => (
+                <ReleaseCard
+                  key={release.cover}
+                  release={release}
+                  featured={featured}
+                  priority={featured && index === 0}
+                />
+              ))}
+            </div>
+          </section>
+        ))}
+      </main>
+      <Footer />
+    </>
+  );
 }
