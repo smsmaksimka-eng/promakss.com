@@ -18,18 +18,19 @@ import dozhd from "@/data/dozhd.json";
 import naOstrie from "@/data/na-ostrie.json";
 import salem from "@/data/salem.json";
 import naGlubine from "@/data/na-glubine.json";
+import nezhnost from "@/data/nezhnost.json";
 
 const sections = [
   {
     title: "НОВЫЕ РЕЛИЗЫ",
     featured: true,
-    releases: [naGlubine, salem, naOstrie, dozhd],
+    releases: [nezhnost, naGlubine, salem, naOstrie],
   },
   {
     title: "ЕЩЁ МУЗЫКА",
     featured: false,
     releases: [
-      { ...album, links: album }, again, ulici, tolkoMi, sixthElement, mandem, slavicFolk,
+      { ...album, links: album }, dozhd, again, ulici, tolkoMi, sixthElement, mandem, slavicFolk,
       deepAndChill, maaToMaa, neZabyvai, hedgehog, aestheticGirl, miAmor,
     ],
   },
